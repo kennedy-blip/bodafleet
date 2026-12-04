@@ -142,7 +142,12 @@ class _HomeState extends State<Home> {
   Widget _shift() {
     final bikes = widget.store.bikes;
     if (selected == null && bikes.isNotEmpty) selected = bikes.first;
-    final bike = bikes.where((item) => item.id == selected?.id).firstOrNull;
+    final bike = bikes.isEmpty
+        ? null
+        : bikes.firstWhere(
+            (item) => item.id == selected?.id,
+            orElse: () => bikes.first,
+          );
     final target = bike?.target ?? 500;
     final result = MobilityEngine.estimate(
       target,
