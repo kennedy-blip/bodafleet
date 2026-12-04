@@ -1,0 +1,5 @@
+{
+  "buildCommand": "flutter create --platforms=web --project-name bodafleet . && flutter pub get && flutter build web --wasm --release",
+  "outputDirectory": "build/web",
+  "rewrites": [{"source": "/(.*)", "destination": "/index.html"}]
+}

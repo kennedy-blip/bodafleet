@@ -1,0 +1,4 @@
+import 'package:bodafleet/models/models.dart';
+class ShiftResult{const ShiftResult(this.shortfall,this.surplus,this.net,this.days);final double shortfall,surplus,net;final int days;}
+class ServiceResult{const ServiceResult(this.name,this.km,this.state);final String name,state;final double km;}
+class MobilityEngine{static ShiftResult estimate(double target,double paid,double fuel,double balance)=>ShiftResult((target-paid).clamp(0,double.infinity).toDouble(),(paid-target).clamp(0,double.infinity).toDouble(),paid-fuel,target>0?(balance/target).ceil():0);static List<ServiceResult> services(Bike b)=>[_check('Oil service',b.odo-b.oil,2000),_check('Chain care',b.odo-b.chain,1000),_check('Brake inspection',b.odo-b.brakes,5000)];static ServiceResult _check(String n,double travelled,double interval){final km=interval-travelled;return ServiceResult(n,km,km<=0?'Overdue':km<=interval*.15?'Due soon':'Healthy');}}
