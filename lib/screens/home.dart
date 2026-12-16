@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:bodafleet/models/models.dart';
 import 'package:bodafleet/mobility/engine.dart';
 import 'package:bodafleet/storage/store.dart';
+import 'package:bodafleet/screens/beacon_screen.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key, required this.store});
@@ -35,7 +36,7 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [_shift(), _fleet(), _ledger(), _settings()];
+    final pages = [_shift(), _fleet(), _ledger(), const BeaconScreen(), _settings()];
     final wide = MediaQuery.sizeOf(context).width > 850;
     return Scaffold(
       body: SafeArea(
@@ -58,6 +59,10 @@ class _HomeState extends State<Home> {
                   NavigationRailDestination(
                     icon: Icon(Icons.receipt_long),
                     label: Text('Remittances'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.campaign_outlined),
+                    label: Text('Beacon'),
                   ),
                   NavigationRailDestination(
                     icon: Icon(Icons.settings),
@@ -94,6 +99,10 @@ class _HomeState extends State<Home> {
                 NavigationDestination(
                   icon: Icon(Icons.receipt_long),
                   label: 'Remittances',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.campaign_outlined),
+                  label: 'Beacon',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.settings),
